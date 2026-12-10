@@ -119,15 +119,53 @@ h5 .emoji {
 <br>
 <div id="parties">
 <center><h3>Et si on réinventait la roue ?</h3></center>
+<nav>
+  <ol>
+    <li>---------------------------------------------------------------------------------------------<a href="#1.1D">Périmètre (1D)</a></li>
+    <li>---------------------------------------------------------------------------------------------<a href="#1.2D">Aire (2D)</a></li>
+    <li>---------------------------------------------------------------------------------------------<a href="#1.3D">Volume (3D)</a></li>
+	<li>---------------------------------------------------------------------------------------------<a href="#1.nD">Volume (nD)</a></li>
+  </ol>
+</nav>
 <br>
+<h5 id="1.1D">1. Périmètre (dimension 1)〰️</h5>
 <p>"Les objets rond comme les roues roulent pendant que les autres formes géométriques comme le carré glissent, générant plus de frottements. Plus un polygones a de côtés, moins il glisse et plus il roule". Voilà le raisonnement qu'on a probablement tous fait en jouant aux billes.
 <p>Et c'est un bon raisonnement qu'eurent nos ancêtres il y a environs 2500 ans (bien que ce soit assez difficile à dater) en inventant la roue. En perçant un trou dans une 4 rondelles de bois, en plaçant des essieux dans les trous pour relier deux roues et en posant un socle dessus, on pouvait transporter des charges lourdes plus facilement.
 <br>
 <p>Bien, maintenant, avec cette roue, vous pouvez faire beaucoup de choses comme le transport. Mais comment mesurer votre vitesse en distance et non en nombre de minutes par tours ? Et bien il vous faut être en mesure de calculer le périmètre de votre roue.
-<p>Pour ce faire, vous pouvez simplement marquer un endroit de la roue, la faire rouler d'un tour et mesurer la distance parcourue. C'est terriblement imprécis, mais ça fonctionne. Votre roue ayant un diamètre de 5 unités, vous mesurez son périmètre à 16 unités...
+<p>Pour ce faire, vous pouvez simplement marquer un endroit de la roue, la faire rouler d'un tour et mesurer la distance parcourue. C'est terriblement imprécis, mais ça fonctionne. Votre roue ayant un diamètre de 7 unités, vous mesurez son périmètre à 22 unités...
 <p>Mais cette façon d'estimer le périmètre, bien qu'assez efficace, ne permet pas de calculer le périmètre de n'importe quel cercle avec un rayon donné donc pas très pratique... Pour gagner du temps sur du long terme, perdons-en un peu en levant la tête:
 <br>
 <p>Si on y réfléchit bien, tous les cercles sont emboitables donc instinctivement, on peut déjà comprendre qu'ils ont quelque chose de proportionnel. Cependant, c'est assez difficile à démontrer puisque le cercle n'est pas une figure géométrique comme les autres. 
 Alors partons plutôt du principe que notre cercle n'est rien d'autre qu'un polygone avec une infinité de côtés, dont les arrêtes seraient toutes équidistantes par rapport au centre. En faisant cela, nous perdons les arrondis. Emboitons maintenant deux "cercles":
 <img src="omotethie.infinity.png" width="50%">
-<p>Nous pouvons maintenant utiliser le théorême de Thalès!
+<p>Nous pouvons maintenant utiliser le théorême de Thalès! nous constatons que le petit polygone est une réduction du grand, le rapport entre côtés du petit (L1) et côtés du grand (L2) est une constatante, idem pour le rayon.
+<p>Ainsi, on a la somme de tous les côtés du polygone 1 / la somme de tous les côtés du polygone 2 = rayon1 / rayon2 (je l'ai représenté sur l'image avec une somme infinie puisque nous avons une infinité de côtés). Une petite erreur cependant, sur l'image, je me suis trompé sur le sens de la flèche de l'implication...
+<p>Donc le périmètre de n'importe quel cercle sur son rayon est une constante. Nous pouvons la nommer \(2\pi\), π étant la constante périmètre sur diamètre. Or, si π (donc Pi/Di) = P/D(par exemple Pj/Dj) alors Pj=πDj. Or, nous avons précédemment mesurés un cercle d'un diamètre de 7 unités pour un périmètre de 22 unités donc P/D (soit π) est donc environ de 22/7 soit environ 3,14.
+<br>
+<h5 id="1.2D">2. Aire (dimension 2)🪙</h5>
+<p>Supposons que je souhaite calculer combien de dalles en pierre peuvent couvrir mon terrain d'un diamètre de 10 unités (et une dalle ayant une longueur de 1 et une largeur de 1). Comment faire ? Nous savons à présent que le nombre de dalles nécessaires pour encercler mon terrain est d'environ 10π donc environ 31,4 (<strong>en les plaçant dans la longueur comme sur l'image</strong>)<img src="Briques.png" width="40%">. L'aire du terrain étant une somme de périmètres de cercles de rayons allant de 0 à r(étant le rayon de mon terrain), nous pouvons faire une intégrale. Je vous renvoie à l'article <a href="https://timotheaoun.github.io/maths/Projets/GO/maths/maths.html">Combien de temps un aliment met-il pour devenir dangereux ?</a> dans lequel j'explique d'où sort la formule des intégrales...
+<p>\[Aire(r)=\int_0^r 2\pi i\,di=\pi r^2\]
+<p>Donc dans notre cas, l'aire du terrain est de environ 25π unités carrées. Une dalle mesurant 1 unité carré, on pourra en placer 25π/1 soit 25π dalles environ. 
+<h5 id="1.3D">3. Volume (dimension 3) ⚽️</h5>
+<p>OK. Maintenant, nous avons une boule de bowling. Vous connaissez sa masse et voulez déterminer sa masse volumique. Par conséquent, il vous faut déterminer son volume... 
+Le volume d'une sphère est une somme des aires de ses sections circulaires, dont le rayon varie de \(0\) à \(r\), puis de \(r\) à \(0\).
+Par symétrie, on peut calculer le volume de la demi-sphère supérieure et multiplier le résultat par deux.
+Cependant on ne vas pas faire une somme continue d'aires de cercles de rayon variant de 0 à r. En effet, en faisant cela on obtiendrait un losange 3d (voir figure) <img src="losange3d.png" width="15%">
+<br>
+<p>pour reconstituer le volume d'une sphère, on peut se servir du théorème de pythagore: pour i la distance avec le centre de la sphère (c'est cette hauteur qu'on va faire varier) et r le rayon de la sphère et r(i) le rayon d'un cercle à une distance i du centre de la sphère (voir la figure car là ça devient un peu difficile à imaginer)</p>
+<p>On a, d'après le théorême de pythagore: r<sup>2</sup>=r(i)<sup>2</sup>+i<sup>2</sup>. On va donc, pour faire notre belle petite sphère, sommer 2*l'ensemble des aires de cercles à une distance i (variant de 0 à r) du centre. Avec le rayon de ceux-ci égal à \(\sqrt(r)^2-i^2)\)
+<p>Voici le shéma avec lequel c'est tout de suite plus intuitif</p><br>
+<center><img src="sphère.png" width="30%"></center>
+\[
+V(r) = 2\int_{0}^{r} \pi \left(\sqrt{r^2-i^2}\right)^2 \, di = 2\int_{0}^{r} \pi (r^2 - i^2) \, di
+\]
+Donc :
+\[
+V(r) = 2\pi \left( \int_{0}^{r} r^2 \, di - \int_{0}^{r} i^2 \, di \right) = 2\pi \left( \Big[r^2 i\Big]_{0}^{r} - \left[\frac{i^3}{3}\right]_{0}^{r} \right)
+\]
+\[
+V(r) = 2\pi \left( r^3 - \frac{r^3}{3} \right) = 2\pi \left( \frac{2}{3}r^3 \right) = \frac{4}{3}\pi r^3
+\]
+Génial, on est maintenant capable de déterminer le volume de notre boule de bowling, et donc sa masse volumique (masse par rapport au volume, donc m/v) Mais si on poussait la chose encore plus loin ? Si nous rajoutions une dimension ? et une autre? Vous trouvez cela abstrait ? et pourtant ça ne l'est pas quand on y réfléchit:
+<h5 id="1.nD">1. Volume (dimension n)⚽️🎨</h5>
