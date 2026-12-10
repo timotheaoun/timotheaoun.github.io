@@ -1,5 +1,3 @@
-Site web en création ...🚧
-Mon objectif :
-👉 Héberger mon site web perso conçu en lignes de codes HTML                        
-👉 Répertorier mes projets pour les mettres en forme et mettte en ligne mon profil 
-👉 Rajouter des dépôts (pour cela, il faut que je comprenne la différence entre la partie projects et repestorie
+Salut 👋, j'aime bien redémontrer des trucs en maths et découvrir de nouvelles choses en informatique :-)
+👉 Je présente quelques projets de vulgarisation sur la partie 'projets numériques'
+👉 Dans les parties 'CV' et 'projets informatiques', j'expose mon parcours et quelques réalisations
