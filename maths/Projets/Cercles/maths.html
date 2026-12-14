@@ -169,3 +169,41 @@ V(r) = 2\pi \left( r^3 - \frac{r^3}{3} \right) = 2\pi \left( \frac{2}{3}r^3 \rig
 \]
 Génial, on est maintenant capable de déterminer le volume de notre boule de bowling, et donc sa masse volumique (masse par rapport au volume, donc m/v) Mais si on poussait la chose encore plus loin ? Si nous rajoutions une dimension ? et une autre? Vous trouvez cela abstrait ? et pourtant ça ne l'est pas quand on y réfléchit:
 <h5 id="1.nD">1. Volume (dimension n)⚽️🎨</h5>
+<p>Ajouter une dimension consiste à ajouter une possibilité de déplacement: En math, on dirait que si un objet est dans le plan P, on peut y accéder depuis l'origine du plan en sommant autant de fois qu'on veut les vecteurs composant les axes du plan. Ces vecteurs ne peuvent pas êtres colinéaires (=proportionnels/alignés) car sinon on aurait tout simplement deux fois la même possibilité de déplacement.
+<p>Dans notre cas, ajouter une dimension spatiale serait abstrait, car le monde <strong>tel que nous le perçevons</strong> (<i>cf théorie des cordes</i>) n'a que 3 dimensions spatiales
+<p>Par contre, nous pouvons aisément ajouter d'autres paramètres pour plus de dimensions comme la température, le temps...</p>
+<p><strong>Remarque :</strong>Nous pouvons ajouter autant de paramètres que nous voulons pourvu qu'ils soient indépendants (pas corrêlés). Car sinon, on ne pourrait pas se déplacer librement selon un axe sans influancer les autres (on ne pourrait pas accéder à toutes les possibilités, les vecteurs seraient colinéaires). Ajouter un axe couleur et un axe température n'aurait pas de sens car l'objet ne pourrait pas refléter la longueur d'onde (\lambda)\ sans être à la température c. Les axes 'température' et 'couleur' seraient donc parallèles.
+<p>Concrètement, rechercher le volume d'une sphère de dimension 4 revient, par exemple, à calculer le volume d'une sphère en coordonnées (x,y,z,t) donc la somme des volumes de sphère entre le temps 0 et t. On aurait donc V(rayon, temps)=\(\int_0^t \operatorname{Volume}(i)\,\mathrm{d}i\). <img src="Voltime.png" width="50%"></img> 
+<p><strong>Petite parenthèse:</strong>, calculer le volume d'une sphère à n dimensions spatiales, on ne peut pas se contenter de faire une intégrale, car le pas de i doit vérifier \(r^2=r(i)^2+h(i)^2\) (comme vu précédemment). à chaque fois qu'on ajoute une dimension, on fait 2* l'intégrale de 0 à r de \( \sqrt(r^2 -i^2))\). Si D(n,r) est le volume de la sphère en dimension n, on a \(D(n+1,r)=2\int_0^r (D(n,1)\sqrt{r^2-i^2)^n} di\ \). Par distributivité et simplification on obtient donc  \(D(n+1,r)=2D(n,1)\int_0^r (r^2-i^2)^{\frac {n}{2}}) di\ \).
+Il est assez laborieux de trouver le terme général à partir de cette relation de récurrence. Si vous êtes intéressés par la démonstration, je vous invite à consulter  <a href="https://fr.wikipedia.org/wiki/Calcul_du_volume_de_l%27hypersph%C3%A8re#Cas_g%C3%A9n%C3%A9ral"
+     target="_blank"
+     rel="noopener noreferrer">
+    cette page Wikipédia (partie cas général)
+  </a>
+<p>
+</div>
+<br>
+<div id="parties">
+<center><h3>Les angles</h3></center>
+<nav>
+  <ol>
+    <li>---------------------------------------------------------------------------------------------<a href="#2.1">Notion d'angle</a></li>
+    <li>---------------------------------------------------------------------------------------------<a href="#2.2">Relation angles et côtés</a></li>
+    <li>---------------------------------------------------------------------------------------------<a href="#2.3">Cercle trigo et propriétés intéressantes</a></li>
+	<li>---------------------------------------------------------------------------------------------<a href="#2.4">Dérivées</a></li>
+  </ol>
+</nav>
+<br>
+<h5 id="2.1">Notion d'angles</h5>
+<p>On défini un angle comme la portion de cercle qui correspond à l'espace entre deux droites:
+<img src="PPC.png" width="35%"></img>
+<p>Or, par extension avec ce que l'on a démontré précédemment avec Thalès, Pour droites sécantes au centre des cercles, on a la portion d'arc de cercle reliant les deux droites, est la même portion de cercle quelque soit le cercle: \(\frac{P_i}{\alpha_i}=\frac{P_j}{\alpha_j}\)
+<p>On peut par exemple noter un degré comme 1/360<sup>e</sup>du cercle<br>
+<img src="ex90deg.png" width="35%"></img>
+<p>Dans cet exemple l'angle AOB occupe 1/4 de cercle. Et 90*4=360 donc on a 90 degrés...</p>
+<p>On peut aussi utiliser une unité de mesure...Astucieuse: On définit un radian de manière à ce que pour un cercle de rayon 1, l'angle en radian soit égal au périmètre de ce cercle.
+<p>\(1\,\text{rad} = \frac{1}{2\pi}\)ème du cercle. En degrés, on aurait donc \(2 \pi\,\text{rad} = 360 \text{degrés}\) et donc \(1\text{rad} = \frac {180}{\pi} \text{degrés}\)</p>
+<p>Pour calculer la longueur d'un arc de cercle d'un angle de \(\alpha \)degrés, il faut juste regarder par combien on a divisé le cercle (et ainsi diviser en ce rapport son périmètre): 1 cercle = 360 degrés. On le multiplie par α/360 pour obtenir α. On multiplie donc son périmètre par α/360. On a donc 2πrα/360 soit πrα/180. En rad c'est plus simple: 1 cercle=2π rad. 2π*α/2π=α donc on le multiplie par α/2π pour obtenir α. On multiplie le périmètre par α/2π. On a donc 2απr/2π soit αr. 
+<p>Par exemple si un cercle(=360 degrés=2π rad) a un périmètre de 4 et qu'on prend un angle de 90 degrés, la longueur de l'arc de cercle sera de 1 car on aura multiplié 4 par 1/4.
+<br>
+<h5 id="2.2">Relation entre angles et côtés</h5>
