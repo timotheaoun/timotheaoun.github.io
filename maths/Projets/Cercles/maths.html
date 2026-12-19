@@ -92,14 +92,24 @@ h5 .emoji {
 }
   </style>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <script>
-    function copyCode() {
-      const code = document.getElementById('code-block')?.innerText || '';
-      navigator.clipboard.writeText(code).catch(()=>{});
-    }
-  </script>
 </head>
+<script>
+window.addEventListener("load", async () => {
+    if (window.MathJax && MathJax.startup) {
+        await MathJax.startup.promise;
+    }
 
+    if (location.hash) {
+        const element = document.getElementById(
+            decodeURIComponent(location.hash.substring(1))
+        );
+
+        if (element) {
+            element.scrollIntoView();
+        }
+    }
+});
+</script>
 <body>
   <header class="hero">
     <div class="hero__content">
@@ -118,7 +128,7 @@ h5 .emoji {
 </div>
 <br>
 <div id="parties">
-<center><h3>Et si on réinventait la roue ?</h3></center>
+<center><h3>Chapitre 1: Et si on réinventait la roue ?</h3></center>
 <nav>
   <ol>
     <li>---------------------------------------------------------------------------------------------<a href="#1.1D">Périmètre (1D)</a></li>
@@ -184,13 +194,15 @@ Il est assez laborieux de trouver le terme général à partir de cette relation
 </div>
 <br>
 <div id="parties">
-<center><h3>Les angles</h3></center>
+<center><h3>Chapitre 2: Les angles</h3></center>
 <nav>
   <ol>
     <li>---------------------------------------------------------------------------------------------<a href="#2.1">Notion d'angle</a></li>
     <li>---------------------------------------------------------------------------------------------<a href="#2.2">Relation angles et côtés</a></li>
     <li>---------------------------------------------------------------------------------------------<a href="#2.3">Cercle trigo et propriétés intéressantes</a></li>
-	<li>---------------------------------------------------------------------------------------------<a href="#2.4">Dérivées</a></li>
+	<li>---------------------------------------------------------------------------------------------<a href="#2.4">Fonctions trigos et leurs réciproques</a></li>
+    <li>---------------------------------------------------------------------------------------------<a href="#2.5">Approximations et linéarisations </a></li>
+	<li>---------------------------------------------------------------------------------------------<a href="#2.6">Dérivées des fonctions trigos</a></li>
   </ol>
 </nav>
 <br>
@@ -207,3 +219,24 @@ Il est assez laborieux de trouver le terme général à partir de cette relation
 <p>Par exemple si un cercle(=360 degrés=2π rad) a un périmètre de 4 et qu'on prend un angle de 90 degrés, la longueur de l'arc de cercle sera de 1 car on aura multiplié 4 par 1/4.
 <br>
 <h5 id="2.2">Relation entre angles et côtés</h5>
+<p>Si plusieurs triangles rectangles ont la même inclinaison \(\alpha\), alors ils ont exactement les mêmes angles car la somme des angles des triangles est une constante égale à 180 degrés (cf shéma). </p>
+<center><img src="triangles.svg" width="35%"></center>
+<p>On remarque que le rapport base/hauteur de triangles avec les mêmes angles, est une constante. On peut construire une fonction f telle que  \(f(\alpha)=\frac{\text{Base}}{\text{Hauteur}}\) On peut même aller plus loin en disant que \(f(\alpha)=\frac{\text{côté opposé à }\alpha}{\text{côté adjacent à }\alpha}\), et ceci pour n'importe quel triangle rectange avec un angle de α.</p>
+<p>On peut aussi construire une autre fonction étant le rapport entre le côté opposé et l'hypothénuse. Cette fonction est appellée sin(α). Pour finir on peut créer une fonction étant le rapport entre le côté adjacent et l'hypothénuse, c'est la fonction cos(α). Donc pour le moment, cos et sin sont comprises entre ]0 et 1] (car l'hypothénuse est le plus grand côté)</p>
+<strong>Petit exercice: </strong>: <p>Que pouvez-vous dire des angles de ces trois triangles ? </p>
+<img src="exerciceftr.svg" width="30%"></img><br>
+<strong>Réponse </strong>:
+<p>cos(45)=1/2. Or, cos(?)=16/8=1/2 donc ?=45. De plus, cos(???)=1/5, on ne peut donc pour le moment pas savoir combien vaut ???.
+<p>Pour connaître les angles associés aux rapports a/h; o/h et o/a (un seul suffit, on retrouve les autres avec Pythagore), il nous faudrait donc faire une table trigonométrique. Cependant, si nous cherchons des rapports insolites non répertoriés dans les tables comme cos(?)=e<sup>-π</sup>) ou cos(?)=0,123456789) degrés, il nous est impossible de le calculer les angles associés. Faisons donc autrement...
+<br>
+<h5 id="2.3">Cercle trigonométrique</h5>
+<p>Prenons un cercle centré en 0 de rayon 1. Pour tout point plaçons le côté adjacent à l'angle du cercle en abcisses, et le côté opposé en ordonnées. cos(angle)=a/h. Or, l'hypothénuse est, dans notre cas, 1. On peut donc placer cos(x) en abcisses et sin(x) en ordonnées (en nous intéressant aux coordonnées, on oriente les angles: cos et sin appartiennent désormais à [-1,1]. D'après Pythagore, (cos(x)-0)<sup>2</sup>+(sin(x)-0)<sup>2</sup>=h<sup>2</sup>=1 </p>
+<img src="Cercletrigo.png" width="40%"></img>
+<p>De là, on peut constater plusieurs choses intéressantes: (Je vous propose de regarder le schéma et d'essayer de bien comprendre d'où viennent les formules de droite. Celles du bas sont plus difficiles à retrouver, on les admettra, et on reviendra sur la formule des dérrivées.</p>
+<img src="Cercletrigo2.png" width="60%" alt="Cercle trigo formules">
+<p>
+<img src="Cercletrigo3.png" width="35%" alt="Cercle trigo valeurs"><br>
+<p>Sur le cercle trigo, on peut repérer les valeurs remarquables du sinus et du cosinus. On peut le compléter grâce à la formule cos(a+b): par exemple cos(π+π/2)=cos(π)cos(π/2)-sin(π)sin(π/2)=0 (celui-ci était évident mais vous voyez le potentiel...) Mais cela ne suffit toujours pas car on finit par tourner en rond, en ne pouvant utiliser qu'une somme de deux valeurs déjà connues, on finit par faire toutes les posibilités...
+<strong>Remaque: </strong>
+<p>En prenant un nombre complexe de la forme (a + ib) et en plaçant sa partie réelle a sur l'axe des abcisses et sa partie imaginaire b sur l'axe des ordonnées. pour h son module (l'hypothénuse) on a cos(x)=a/h et sin(x)=b/h. On peut donc écrire un nombre complexe sous la forme h*(a/h + i b/h) donc h(cos(x)+isin(x)). dans les complexes, l'hypothénuse est appellé module |z|, mais ça reste dans tous les cas la distance qui sépare a et b. Ainsi, connaître le cercle trigonométrique peut être utile dans d'autres domaines que la géométrie...
+<h5 id="2.4">Fonctions trigos/leur réciproque</h5>
