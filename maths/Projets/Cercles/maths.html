@@ -90,6 +90,29 @@ h5 .emoji {
   color: initial;
   font-size: 1em;
 }
+.solution {
+    background-color: rgba(128, 128, 128, 0.04);
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 8px,
+        rgba(128, 128, 128, 0.07) 8px,
+        rgba(128, 128, 128, 0.07) 9px
+    );
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.solution summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 4px;
+}
+
+.solution[open] summary {
+    margin-bottom: 12px;
+}
   </style>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
@@ -239,4 +262,42 @@ Il est assez laborieux de trouver le terme général à partir de cette relation
 <p>Sur le cercle trigo, on peut repérer les valeurs remarquables du sinus et du cosinus. On peut le compléter grâce à la formule cos(a+b): par exemple cos(π+π/2)=cos(π)cos(π/2)-sin(π)sin(π/2)=0 (celui-ci était évident mais vous voyez le potentiel...) Mais cela ne suffit toujours pas car on finit par tourner en rond, en ne pouvant utiliser qu'une somme de deux valeurs déjà connues, on finit par faire toutes les posibilités...
 <strong>Remaque: </strong>
 <p>En prenant un nombre complexe de la forme (a + ib) et en plaçant sa partie réelle a sur l'axe des abcisses et sa partie imaginaire b sur l'axe des ordonnées. pour h son module (l'hypothénuse) on a cos(x)=a/h et sin(x)=b/h. On peut donc écrire un nombre complexe sous la forme h*(a/h + i b/h) donc h(cos(x)+isin(x)). dans les complexes, l'hypothénuse est appellé module |z|, mais ça reste dans tous les cas la distance qui sépare a et b. Ainsi, connaître le cercle trigonométrique peut être utile dans d'autres domaines que la géométrie...
+<br><br><strong>Exercice d'application</strong>:
+<p>Calculer \(\operatorname{cotan}(\frac{\pi}{3}+a)\) avec \(\sin(-a - \frac{\pi}{2})=0,2468\)
+
+<details class="solution">
+    <summary>Voir la solution</summary>
+<p>L'exercice que je vous ai proposés est un excellent exercice puisque pour lé réaliser, vous devez utiliser à peu près toutes les formules du petit schéma en plus d'exiger que vous connaîssiez votre cercle trigonométrique.</p>
+\(\forall x\in\mathbb R\setminus\{k\pi\mid k\in\mathbb Z\},\;\) \(\operatorname{cotan}(x)=\dfrac{\cos(x)}{\sin(x)}\).
+<br><strong>1. Calcul du cosinus</strong>
+<br>
+\(\forall x\in\mathbb R,\;-\sin(x)=\sin(-x)\).
+<br>
+\(\sin\left(-a-\frac{\pi}{2}\right)=-\sin\left(a+\frac{\pi}{2}\right)=-\cos(a)\).
+Donc \(\cos(a)=-0,2468\), donc \(a=\arccos(-0,2468)\).
+Or :<br>
+\(\cos\left(\frac{\pi}{3}+a\right)=\cos\left(\frac{\pi}{3}\right)\cos(a)-\sin\left(\frac{\pi}{3}\right)\sin(a)\)
+\(=\frac12\cos(a)-\frac{\sqrt3}{2}\sin(a)\).
+<br>
+ \(\forall x\in[-1,1]\), \(\arccos(x)\in[0,\pi]\), donc \(\sin(\arccos(x))\geq0\). On a :
+<br>
+\(\cos^2(\arccos(x))+\sin^2(\arccos(x))=1\)
+\(\Leftrightarrow x^2+\sin^2(\arccos(x))=1\)
+\(\Leftrightarrow \sin(\arccos(x))=\sqrt{1-x^2}\).
+<br>
+On a donc :
+<br>
+\(\cos\left(\frac{\pi}{3}+a\right)=-0,1234-\frac{\sqrt3}{2}\sqrt{1+0,2468^2}\)
+<br><strong>2. Calcul du sinus</strong>
+<br>
+\(\sin\left(\frac{\pi}{3}+a\right)=\sin\left(\frac{\pi}{3}\right)\cos(a)+\cos\left(\frac{\pi}{3}\right)\sin(a)\)
+\(=\frac{\sqrt3}{2}\times\cos(\arccos(-0,2468))+\frac12\sqrt{1+0,2468^2}\)
+\(=\frac{\sqrt3}{2}\times0,2468+\frac12\sqrt{1+0,2468^2}\).
+
+<br><strong>3. Calcul de la cotangente</strong>
+
+<br>
+\(\operatorname{cotan}\left(\frac{\pi}{3}+a\right)=\frac{\cos\left(\frac{\pi}{3}+a\right)}{\sin\left(\frac{\pi}{3}+a\right)}=\frac{0,1234-\frac{\sqrt3}{2}\sqrt{1-0,2468^2}}{\frac{\sqrt3}{2}\times0,2468+\frac12\sqrt{1-0,2468^2}}\)
+<br><br>
+</details>
 <h5 id="2.4">Fonctions trigos/leur réciproque</h5>
