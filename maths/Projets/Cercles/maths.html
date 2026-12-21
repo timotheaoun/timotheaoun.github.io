@@ -113,6 +113,26 @@ h5 .emoji {
 .solution[open] summary {
     margin-bottom: 12px;
 }
+h6 {
+	display: inline;
+    font-size: 1.3rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, rgb(255,0,0), rgb(150, 0, 150));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+h7 {
+    font-size: 1em;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00cc66, #00aaff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
   </style>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
@@ -175,11 +195,38 @@ Alors partons plutôt du principe que notre cercle n'est rien d'autre qu'un poly
 <p>Nous pouvons maintenant utiliser le théorême de Thalès! nous constatons que le petit polygone est une réduction du grand, le rapport entre côtés du petit (L1) et côtés du grand (L2) est une constatante, idem pour le rayon.
 <p>Ainsi, on a la somme de tous les côtés du polygone 1 / la somme de tous les côtés du polygone 2 = rayon1 / rayon2 (je l'ai représenté sur l'image avec une somme infinie puisque nous avons une infinité de côtés). Une petite erreur cependant, sur l'image, je me suis trompé sur le sens de la flèche de l'implication...
 <p>Donc le périmètre de n'importe quel cercle sur son rayon est une constante. Nous pouvons la nommer \(2\pi\), π étant la constante périmètre sur diamètre. Or, si π (donc Pi/Di) = P/D(par exemple Pj/Dj) alors Pj=πDj. Or, nous avons précédemment mesurés un cercle d'un diamètre de 7 unités pour un périmètre de 22 unités donc P/D (soit π) est donc environ de 22/7 soit environ 3,14.
+<br><br>
+<h6>Exercice: Entourer la terre</h6><p>
+<p style="color: red;">La planète mars a un rayon de 3 390km. Quelle longueur de corde devez-vous prendre pour en faire le tour?</p>
+<p style="color: red;">Le rayon de la terre étant 1,87 fois plus important, quelle longueur de corde devrez-vous prendre pour en faire le tour ? Et si le rayon de la terre était plus grand de 1km ?</p>
+<details class="solution">
+    <summary>Voir la solution</summary>
+<p>\(P_{mars}\)=2π*3 390= environ 21300km de corde nécessaire à entourer mars.</p>
+<p>\(r_{terre} = r_{mars}*1,87\) or, P=2πr donc si r est multiplié par c, P sera multiplié par c aussi (P=2π(rc)=c(2πr)). C'est une propriété assez intéressante qui peut faire gagner du temps. Ici, \(P_terre = 1,87*P_mars=\)39831 environ. 
+<p>Ps: En approximant π à chaque calcul, le taux d'erreurs augmente expodentiellement (car cette erreur est inscrite dans un facteur multiplicateur. Si on réapplique par dessus des approximations en multipliant le résultat par d'autres valeurs, le taux d'erreurs est donc multiplié plusieurs fois consécutivement). C'est pourquoi il est souvent déconseillé d'approximer π en cas de calculs intermédiaires.</p>
+<p>Si le rayon de la terre augmentait de 1m, il serait de (1,87* 3 390 +1). Donc \(P_{terre}=2π(1,87* 3 390 +1)= P_{terre} + 1*2π\). Il ne faudrait donc ajouter que 2π(environ 6,2832) kilomètres à la corde si le rayon de la terre augmentait de 1km... Cela paraît peut et pourtant ce serait bien le cas.
+</details>
 <br>
 <h5 id="1.2D">2. Aire (dimension 2)🪙</h5>
 <p>Supposons que je souhaite calculer combien de dalles en pierre peuvent couvrir mon terrain d'un diamètre de 10 unités (et une dalle ayant une longueur de 1 et une largeur de 1). Comment faire ? Nous savons à présent que le nombre de dalles nécessaires pour encercler mon terrain est d'environ 10π donc environ 31,4 (<strong>en les plaçant dans la longueur comme sur l'image</strong>)<img src="Briques.png" width="40%">. L'aire du terrain étant une somme de périmètres de cercles de rayons allant de 0 à r(étant le rayon de mon terrain), nous pouvons faire une intégrale. Je vous renvoie à l'article <a href="https://timotheaoun.github.io/maths/Projets/GO/maths/maths.html">Combien de temps un aliment met-il pour devenir dangereux ?</a> dans lequel j'explique d'où sort la formule des intégrales...
 <p>\[Aire(r)=\int_0^r 2\pi i\,di=\pi r^2\]
 <p>Donc dans notre cas, l'aire du terrain est de environ 25π unités carrées. Une dalle mesurant 1 unité carré, on pourra en placer 25π/1 soit 25π dalles environ. 
+<br><h6>Remarque :</h6><br><h7>
+Un carré dont le périmètre est le même que celui d'un cercle de rayon r sera de côté 1/4(2πr). Un carré dont l'aire est la même que celui d'un cercle de rayon r, sera de côté \(\sqrt{\pi r^2}\) soit \(\sqrt{\pi}r\). </h7>
+<br><br>
+<h6>Exercice: Un carré pour recouvir un disque</h6>
+<p style="color:red";>Je sais que cela ne se fait plus beaucoup, mais imaginons que vous possédiez un CD-ROM de rayon 6 cm, percé d'un trou circulaire de diamètre 2 cm en son centre.
+
+<p style="color:red";> Quelle est l'aire de la surface du CD-ROM ?
+Quelle est l'aire minimale d'un carré permettant de contenir entièrement le CD-ROM ?
+Quelle est l'aire maximale d'un carré pouvant être entièrement contenu dans la surface du CD-ROM ?</p>
+<details class="solution">
+    <summary>Voir la solution</summary>
+	<img src="Correction2.png" width="40%"></img>
+	<p>L'aire du CD = L'aire d'un cercle de rayon 3cm - l'aire d'un cercle de rayon 1cm. Cela donne 9π-1 centimètres carrés.
+	<p>Le plus petit carré dans lequel on peut placer un cercle de rayon r est simplement un carré de côté r, ici 6.
+	<p>Le plus grand carré entièrement contenu dans un cercle est de côté r\(\sqrt{2}\) Puisque la diagonale du carré correspond au diamètre du cercle. D'après le théorème de Pythagore : 2c<sup>2</sup>=r=6 donc c=\(\frac{1}{2}\sqrt{6}\)
+	</details>
 <h5 id="1.3D">3. Volume (dimension 3) ⚽️</h5>
 <p>OK. Maintenant, nous avons une boule de bowling. Vous connaissez sa masse et voulez déterminer sa masse volumique. Par conséquent, il vous faut déterminer son volume... 
 Le volume d'une sphère est une somme des aires de ses sections circulaires, dont le rayon varie de \(0\) à \(r\), puis de \(r\) à \(0\).
@@ -205,7 +252,7 @@ Génial, on est maintenant capable de déterminer le volume de notre boule de bo
 <p>Ajouter une dimension consiste à ajouter une possibilité de déplacement: En math, on dirait que si un objet est dans le plan P, on peut y accéder depuis l'origine du plan en sommant autant de fois qu'on veut les vecteurs composant les axes du plan. Ces vecteurs ne peuvent pas êtres colinéaires (=proportionnels/alignés) car sinon on aurait tout simplement deux fois la même possibilité de déplacement.
 <p>Dans notre cas, ajouter une dimension spatiale serait abstrait, car le monde <strong>tel que nous le perçevons</strong> (<i>cf théorie des cordes</i>) n'a que 3 dimensions spatiales
 <p>Par contre, nous pouvons aisément ajouter d'autres paramètres pour plus de dimensions comme la température, le temps...</p>
-<p><strong>Remarque :</strong>Nous pouvons ajouter autant de paramètres que nous voulons pourvu qu'ils soient indépendants (pas corrêlés). Car sinon, on ne pourrait pas se déplacer librement selon un axe sans influancer les autres (on ne pourrait pas accéder à toutes les possibilités, les vecteurs seraient colinéaires). Ajouter un axe couleur et un axe température n'aurait pas de sens car l'objet ne pourrait pas refléter la longueur d'onde (\lambda)\ sans être à la température c. Les axes 'température' et 'couleur' seraient donc parallèles.
+<p><h6>Remarque :</h6><br><h7>Nous pouvons ajouter autant de paramètres que nous voulons pourvu qu'ils soient indépendants (pas corrêlés). Car sinon, on ne pourrait pas se déplacer librement selon un axe sans influancer les autres (on ne pourrait pas accéder à toutes les possibilités, les vecteurs seraient colinéaires). Ajouter un axe couleur et un axe température n'aurait pas de sens car l'objet ne pourrait pas refléter la longueur d'onde (\lambda)\ sans être à la température c. Les axes 'température' et 'couleur' seraient donc parallèles.</h7>
 <p>Concrètement, rechercher le volume d'une sphère de dimension 4 revient, par exemple, à calculer le volume d'une sphère en coordonnées (x,y,z,t) donc la somme des volumes de sphère entre le temps 0 et t. On aurait donc V(rayon, temps)=\(\int_0^t \operatorname{Volume}(i)\,\mathrm{d}i\). <img src="Voltime.png" width="50%"></img> 
 <p><strong>Petite parenthèse:</strong>, calculer le volume d'une sphère à n dimensions spatiales, on ne peut pas se contenter de faire une intégrale, car le pas de i doit vérifier \(r^2=r(i)^2+h(i)^2\) (comme vu précédemment). à chaque fois qu'on ajoute une dimension, on fait 2* l'intégrale de 0 à r de \( \sqrt(r^2 -i^2))\). Si D(n,r) est le volume de la sphère en dimension n, on a \(D(n+1,r)=2\int_0^r (D(n,1)\sqrt{r^2-i^2)^n} di\ \). Par distributivité et simplification on obtient donc  \(D(n+1,r)=2D(n,1)\int_0^r (r^2-i^2)^{\frac {n}{2}}) di\ \).
 Il est assez laborieux de trouver le terme général à partir de cette relation de récurrence. Si vous êtes intéressés par la démonstration, je vous invite à consulter  <a href="https://fr.wikipedia.org/wiki/Calcul_du_volume_de_l%27hypersph%C3%A8re#Cas_g%C3%A9n%C3%A9ral"
@@ -246,11 +293,13 @@ Il est assez laborieux de trouver le terme général à partir de cette relation
 <center><img src="triangles.svg" width="35%"></center>
 <p>On remarque que le rapport base/hauteur de triangles avec les mêmes angles, est une constante. On peut construire une fonction f telle que  \(f(\alpha)=\frac{\text{Base}}{\text{Hauteur}}\) On peut même aller plus loin en disant que \(f(\alpha)=\frac{\text{côté opposé à }\alpha}{\text{côté adjacent à }\alpha}\), et ceci pour n'importe quel triangle rectange avec un angle de α.</p>
 <p>On peut aussi construire une autre fonction étant le rapport entre le côté opposé et l'hypothénuse. Cette fonction est appellée sin(α). Pour finir on peut créer une fonction étant le rapport entre le côté adjacent et l'hypothénuse, c'est la fonction cos(α). Donc pour le moment, cos et sin sont comprises entre ]0 et 1] (car l'hypothénuse est le plus grand côté)</p>
-<strong>Petit exercice: </strong>: <p>Que pouvez-vous dire des angles de ces trois triangles ? </p>
+<h6>Petit exercice: </h6>: <p>Que pouvez-vous dire des angles de ces trois triangles ? </p>
 <img src="exerciceftr.svg" width="30%"></img><br>
-<strong>Réponse </strong>:
+<details class="solution">
+    <summary>Voir la solution</summary>
 <p>cos(45)=1/2. Or, cos(?)=16/8=1/2 donc ?=45. De plus, cos(???)=1/5, on ne peut donc pour le moment pas savoir combien vaut ???.
 <p>Pour connaître les angles associés aux rapports a/h; o/h et o/a (un seul suffit, on retrouve les autres avec Pythagore), il nous faudrait donc faire une table trigonométrique. Cependant, si nous cherchons des rapports insolites non répertoriés dans les tables comme cos(?)=e<sup>-π</sup>) ou cos(?)=0,123456789) degrés, il nous est impossible de le calculer les angles associés. Faisons donc autrement...
+</details>
 <br>
 <h5 id="2.3">Cercle trigonométrique</h5>
 <p>Prenons un cercle centré en 0 de rayon 1. Pour tout point plaçons le côté adjacent à l'angle du cercle en abcisses, et le côté opposé en ordonnées. cos(angle)=a/h. Or, l'hypothénuse est, dans notre cas, 1. On peut donc placer cos(x) en abcisses et sin(x) en ordonnées (en nous intéressant aux coordonnées, on oriente les angles: cos et sin appartiennent désormais à [-1,1]. D'après Pythagore, (cos(x)-0)<sup>2</sup>+(sin(x)-0)<sup>2</sup>=h<sup>2</sup>=1 </p>
@@ -260,10 +309,10 @@ Il est assez laborieux de trouver le terme général à partir de cette relation
 <p>
 <img src="Cercletrigo3.png" width="35%" alt="Cercle trigo valeurs"><br>
 <p>Sur le cercle trigo, on peut repérer les valeurs remarquables du sinus et du cosinus. On peut le compléter grâce à la formule cos(a+b): par exemple cos(π+π/2)=cos(π)cos(π/2)-sin(π)sin(π/2)=0 (celui-ci était évident mais vous voyez le potentiel...) Mais cela ne suffit toujours pas car on finit par tourner en rond, en ne pouvant utiliser qu'une somme de deux valeurs déjà connues, on finit par faire toutes les posibilités...
-<strong>Remaque: </strong>
+<h6>Remaque: </h6>
 <p>En prenant un nombre complexe de la forme (a + ib) et en plaçant sa partie réelle a sur l'axe des abcisses et sa partie imaginaire b sur l'axe des ordonnées. pour h son module (l'hypothénuse) on a cos(x)=a/h et sin(x)=b/h. On peut donc écrire un nombre complexe sous la forme h*(a/h + i b/h) donc h(cos(x)+isin(x)). dans les complexes, l'hypothénuse est appellé module |z|, mais ça reste dans tous les cas la distance qui sépare a et b. Ainsi, connaître le cercle trigonométrique peut être utile dans d'autres domaines que la géométrie...
-<br><br><strong>Exercice d'application</strong>:
-<p>Calculer \(\operatorname{cotan}(\frac{\pi}{3}+a)\) avec \(\sin(-a - \frac{\pi}{2})=0,2468\)
+<br><br><h6>Exercice d'application</h6>:
+<p style="color: red;">Calculer \(\operatorname{cotan}(\frac{\pi}{3}+a)\) avec \(\sin(-a - \frac{\pi}{2})=0,2468\)
 
 <details class="solution">
     <summary>Voir la solution</summary>
