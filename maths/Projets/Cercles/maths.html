@@ -133,6 +133,77 @@ h7 {
     color: transparent;
     -webkit-text-fill-color: transparent;
 }
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.95em;
+    background-color: rgba(128, 128, 128, 0.035);
+    border-radius: 8px;
+    overflow: hidden;
+}
+th {
+    background: linear-gradient(90deg, rgba(110,20,255,0.18), rgba(150,0,150,0.12));
+    color: rgb(110, 20, 255);
+    font-weight: bold;
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 2px solid rgba(110,20,255,0.5);
+}
+td {
+    padding: 10px 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgba(128,128,128,0.045);
+}
+tbody tr:hover {
+    background-color: rgba(110,20,255,0.09);
+}
+tbody tr:last-child td {
+    border-bottom: none;
+}
+td:first-child {
+    font-weight: bold;
+}
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+.table-container table {
+    min-width: 400px;
+}
+table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+th:nth-child(1),
+td:nth-child(1) {
+    width: 12%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 18%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 70%;
+}
+
+td {
+    overflow-wrap: break-word;
+    vertical-align: middle;
+    line-height: 1.6;
+}
   </style>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
@@ -297,7 +368,7 @@ Il est assez laborieux de trouver le terme général à partir de cette relation
 <img src="exerciceftr.svg" width="30%"></img><br>
 <details class="solution">
     <summary>Voir la solution</summary>
-<p>cos(45)=1/2. Or, cos(?)=16/8=1/2 donc ?=45. De plus, cos(???)=1/5, on ne peut donc pour le moment pas savoir combien vaut ???.
+<p>cos(45)=1/2. Or, cos(?)=16/8=1/2 donc ?=45. De plus, cos(???)=1/5, on ne peut donc pour le moment pas savoir combien vaut ???. <h7>On dit que ??? vaut arccoss(1/5)</h7> C'est à dire l'ensemble des x tel que cos(x)=1/5. On se s'en retrouve cependant pas plus avancés...
 <p>Pour connaître les angles associés aux rapports a/h; o/h et o/a (un seul suffit, on retrouve les autres avec Pythagore), il nous faudrait donc faire une table trigonométrique. Cependant, si nous cherchons des rapports insolites non répertoriés dans les tables comme cos(?)=e<sup>-π</sup>) ou cos(?)=0,123456789) degrés, il nous est impossible de le calculer les angles associés. Faisons donc autrement...
 </details>
 <br>
@@ -350,3 +421,161 @@ On a donc :
 <br><br>
 </details>
 <h5 id="2.4">Fonctions trigos/leur réciproque</h5>
+<p>Maintenant que nous avons vu l'origine des fonctions trigonométriques, accélérons un peu:</p>
+<div class="table-container">
+<table>
+    <thead>
+        <tr>
+            <th>Fonction</th>
+            <th>Domaine de définition</th>
+            <th>Qu'est ce que c'est</th>
+        </tr>
+    </thead>
+
+    <tbody>
+	<tr>
+	<td style="color: yellow">f</td>
+	<td style="color: yellow">\(I\) --> \(J\)</td>
+	<td style="color: yellow">Cette fonction prend des antécédents dans I, leur applique un calcul ce qui les renvoie dans J</td>
+	</tr>
+	<tr>
+	<td style="color: yellow">f<sup>-1</sup></td>
+	<td style="color: yellow">\(J\) --> \(I\)</td>
+	<td style="color: yellow">f<sup>-1</sup> est la fonction réciproque de f. f<sup>-1</sup>(y) est l'ensemble des x tel que f(x)=y. Comme toute fonction, f<sup>-1</sup>(x) ne peut avoir qu'une image. Il faut donc que f soit restreinte à un domaine ou elle est injective(\(\forall (x,y)\in I^2,\quad f(x)=f(y)\Rightarrow x=y\)) De plus, si on veut que f<sup>-1</sup>(x) existe, il faut que pour tout x dans J, il existe un y dans I tel que f(y)=x. C'est la surjectivité (\(\forall y\in E,\ \exists x\in D,\quad f(x)=y\)). En résumé, f<sup>-1</sup> doit renvoyer des images I' dans un domaine ou f est BIjective(injective et surjective) sur I'. On doit donc parfois restreindre des fonctions réciproques à des domaines ou f est bijective.
+        <tr>
+            <td>Cos 
+<svg width="180" height="150" viewBox="0 0 180 150">
+
+    <!-- Cercle complet -->
+    <circle cx="80" cy="75" r="55"
+            fill="none"
+            stroke="rgb(110,20,255)"
+            stroke-width="2.5"/>
+
+    <!-- Rayon -->
+    <line x1="80" y1="75" x2="118" y2="35"
+          stroke="rgb(110,20,255)"
+          stroke-width="2"
+          stroke-dasharray="4 3"/>
+
+    <!-- Cosinus : projection horizontale -->
+    <line x1="80" y1="75" x2="118" y2="75"
+          stroke="rgb(0,170,100)"
+          stroke-width="3"/>
+
+    <!-- Projection verticale -->
+    <line x1="118" y1="35" x2="118" y2="75"
+          stroke="gray"
+          stroke-width="1.5"
+          stroke-dasharray="3 3"/>
+
+    <!-- Point sur le cercle -->
+    <circle cx="118" cy="35" r="3.5"
+            fill="rgb(110,20,255)"/>
+
+    <!-- Centre -->
+    <circle cx="80" cy="75" r="3"
+            fill="rgb(110,20,255)"/>
+
+</svg>
+</td>
+            <td>\(R\) --> \(R\)</td>
+           <td>Relation entre angle orienté et rapport adjacent/hypothénuse. Injectivité et surjectivité sur \([0+2k\pi\,;\,\pi+2k\pi]\)
+		   </td>
+        </tr>
+		<tr>
+			<td>Arccoss</td>
+			<td>\([-1\;1]\) --> \([0\,;\,{\pi}]\)</td>
+			<td>\(\arccos(x)=\left\{y\in\mathbb{R}\mid \cos(y)=x\right\}\), c'est à dire l'angle non orienté (en valeur absolue) pour un rapport a/h donné.<th>
+			</tr><tr>
+			<td>Sin
+
+<svg width="180" height="150" viewBox="0 0 180 150">
+    <circle cx="80" cy="75" r="55"
+            fill="none"
+            stroke="rgb(110,20,255)"
+            stroke-width="2.5"/>
+    <line x1="80" y1="75" x2="118" y2="35"
+          stroke="rgb(110,20,255)"
+          stroke-width="2"
+          stroke-dasharray="4 3"/>
+    <line x1="80" y1="75" x2="80" y2="35"
+          stroke="rgb(0,170,100)"
+          stroke-width="3"/>
+    <line x1="118" y1="35" x2="80" y2="35"
+          stroke="gray"
+          stroke-width="1.5"
+          stroke-dasharray="3 3"/>
+    <circle cx="118" cy="35" r="3.5"
+            fill="rgb(110,20,255)"/>
+    <circle cx="80" cy="75" r="3"
+            fill="rgb(110,20,255)"/>
+</svg>
+</td>
+			<td>\(R\) --> \(R\)</td>
+			<td>Relation entre angle orienté et rapport opposé/hypothénuse. Injectivité et surjectivité sur \([\frac {-\pi}{2}+2k\pi\,;\,\frac{\pi}{2}+2k\pi]\)
+			</tr><tr>
+			<td>Arcsin</td>
+			<td>\([-1\;1]\) --> \([\frac {-\pi}{2}\,;\,{\frac {\pi}{2}}]\)</td>
+			<td>\(\arcsin(x)=\left\{y\in\mathbb{R}\mid \sin(y)=x\right\}\), c'est à dire l'angle non orienté (en valeur absolue) pour un rapport o/h donné.</td>
+</tr><tr><td>Tan 
+
+<svg width="180" height="160" viewBox="0 0 180 160">
+    <circle cx="65" cy="85" r="55"
+            fill="none"
+            stroke="rgb(110,20,255)"
+            stroke-width="2.5"/>
+    <line x1="65" y1="85" x2="120" y2="30"
+          stroke="rgb(110,20,255)"
+          stroke-width="2"
+          stroke-dasharray="4 3"/>
+    <line x1="120" y1="85" x2="120" y2="30"
+          stroke="rgb(0,170,100)"
+          stroke-width="3"/>
+    <line x1="65" y1="85" x2="120" y2="85"
+          stroke="gray"
+          stroke-width="2.5"/>
+    <circle cx="120" cy="30" r="3.5"
+            fill="rgb(110,20,255)"/>
+    <circle cx="65" cy="85" r="3"
+            fill="rgb(110,20,255)"/>
+    <path d="M 112 85 L 112 77 L 120 77"
+          fill="none" stroke="gray" stroke-width="1"/>
+    <text x="92" y="98" font-size="10" fill="gray">1</text>
+    <text x="126" y="60" font-size="10" fill="rgb(0,170,100)">tan(α)</text>
+</svg>
+
+</td><td>\(\mathbb{R}\setminus\left\{\frac{\pi}{2}+k\pi\mid k\in\mathbb{Z}\right\}\)</td><td>La tangente est la pente de l'hypothénuse. Quand on avance de cos(x), on monte de sin(x). Quand on avance de 1 (=la pente), on monte de sin/cos... On exclu donc les valeurs ou le cos s'annule. La tangente est définie sur \(\mathbb{R}\setminus\left\{0+k\pi\mid k\in\mathbb{Z}\right\}\) et est bijective sur \([\frac {-\pi}{2}+2k\pi\,;\,{\frac {\pi}{2}+2k\pi}]\)</tr>
+<tr><td>Arctan</td>
+<td>\(\mathbb{R}\) --> \(\left]-\frac{\pi}{2}\,;\,\frac{\pi}{2}\right[\)</td>
+<td>\(\arctan(x)=\left\{y\in\mathbb{R}\mid \tan(y)=x\right\}\). C'est assez visuel, tout comme le sinus, la tangente est symétrique par rapport à l'axe des ordonnées</td>
+</tr><tr><td>Cotan <svg width="180" height="160" viewBox="0 0 180 160">
+    <!-- Cercle -->
+    <circle cx="65" cy="85" r="55"
+            fill="none"
+            stroke="rgb(110,20,255)"
+            stroke-width="2.5"/>   
+			<line x1="65" y1="85" x2="120" y2="30"
+          stroke="rgb(110,20,255)"
+          stroke-width="2"
+          stroke-dasharray="4 3"/>
+    <line x1="65" y1="30" x2="120" y2="30"
+          stroke="rgb(0,170,100)"
+          stroke-width="3"/>
+    <line x1="65" y1="85" x2="65" y2="30"
+          stroke="gray"
+          stroke-width="2.5"/>
+    <circle cx="120" cy="30" r="3.5"
+            fill="rgb(110,20,255)"/>
+    <circle cx="65" cy="85" r="3"
+            fill="rgb(110,20,255)"/>
+    <path d="M 65 38 L 73 38 L 73 30"
+          fill="none" stroke="gray" stroke-width="1"/>
+    <text x="55" y="60" font-size="10" fill="gray">1</text>
+    <text x="85" y="22" font-size="10"
+          fill="rgb(0,170,100)">cot(α)</text>
+</svg></td><td>\(\mathbb{R}\setminus\left\{k\pi\mid k\in\mathbb{Z}\right\}\)</td><td>La cotangente correspond à de combien on avance quand on monte de 1: quand on monte de sin, on avance de cos, quand on monte de 1, on avance de cos/sin. On constate assez visuellement que la cotangente est bijective sur ]0, pi[ à 2kpi près. On remarque que comme le cos, elle est symétrique par rapport à l'axe des abcisses.
+    </tbody>
+</table>
+</div>
+<p>On a défini des fonctions exprimant toutes formes de relations entre angle et côtés. C'est bien, c'est joli, c'est cohérent... On ne s'en retrouve cependant pas plus avancés, nous traînons le même problème depuis tout à l'heure: Comment calculer cos(0,123456789), arcoss(-0,987654321)... Comment créer une formule ou un algorithme déterministe qui, à défaut de chercher à tâtons, donnerait une valeur précise de telles fonctions ??? Et bien c'est ce que nous allons voir sur le champs...
